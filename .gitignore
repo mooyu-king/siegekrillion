@@ -1,0 +1,16 @@
+.local/
+.wrangler/
+node_modules/
+out/
+.env*
+.dev.vars*
+.cloudflare/
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+HANDOFF.md
+AGENTS.md
+PRD.md
+PROJECT_NOTES.md

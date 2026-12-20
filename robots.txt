@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siegekrillion.net/sitemap.xml
