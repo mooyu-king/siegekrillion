@@ -37,8 +37,17 @@ function permute(values,seed){
  return deck
 }
 const styles=['SFFFFFS','SFFSPSP','FSPSPPS','FPSFFFF','FSPFSFF','PSFFFFF','PFSPSSP']
+const specials=new Map()
+for (const [id,row] of catalog.entries()){
+ if(!row[7])continue
+ const key=row[7]+':'+row[8]
+ if(!specials.has(key)) specials.set(key,new Map())
+ const changes=specials.get(key)
+ if(changes.has(row[0]))throw Error('Duplicate daily slot')
+ changes.set(row[0],id)
+}
 const dailyDecks=cols.map(c=>{
- const sorted=permute(bank.filter(q=>q.col===c&&q.isDaily).map(q=>q.id),20817+7919*c)
+ const sorted=permute(bank.filter(q=>q.col===c&&q.isDaily&&!catalog[q.id][7]).map(q=>q.id),20817+7919*c)
  const bins={F:[],S:[],P:[]}
  for(const id of sorted){
   const [, , ,desc,letters]=catalog[id]
@@ -54,7 +63,9 @@ export function daily(d,m){
  const seed=Math.imul(cycle+1,2654435761)^Math.imul(block+1,97531)
  const offset=block*10
  const pos=offset+permute([0,1,2,3,4,5,6,7,8,9],seed)[(slot%5)*2+m]
+ const overrides=specials.get(date(d)+':'+m)
  return dailyDecks.map((deck,c)=>{
+  if(overrides?.has(c))return overrides.get(c)
   const style=i=>styles[c][i%7]
   const peers=deck.slice(offset,offset+10).filter((_,i)=>style(offset+i)===style(pos))
   return permute(peers,seed^Math.imul(c+7,1597334677))[peers.indexOf(deck[pos])]
