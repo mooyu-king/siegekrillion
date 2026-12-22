@@ -1,3 +1,7 @@
+/
+  Content-Security-Policy: frame-ancestors 'self'
+/index.html
+  Content-Security-Policy: frame-ancestors 'self'
 /play/*
   Content-Security-Policy: default-src 'self'; frame-ancestors https://fortillion.app; base-uri 'none'; form-action 'none'; object-src 'none'
   X-Robots-Tag: noindex
