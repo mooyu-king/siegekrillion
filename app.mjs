@@ -393,7 +393,7 @@ async function action(a){
   return
  }
  if(cmd==='help')return showHelp()
- if(cmd==='guide'){close();$('#guide').scrollIntoView();return}
+ if(cmd==='guide'){close();if(document.body.hasAttribute('data-partner'))window.open('/#guide','_blank','noopener,noreferrer');else $('#guide').scrollIntoView();return}
  if(cmd==='sound'){db.muted=!db.muted;save();header();tone();return}
  if(cmd==='lang')return popup('Language · 语言 · Idioma',['English','简体中文','Español'].map((v,i)=>btn('set-'+i,l===i?'check':'globe',v,'wide')).join(''))
  if(cmd==='set'){l=db.lang=+s;save();close();render();tick();return}
@@ -456,8 +456,9 @@ panel.addEventListener('click',e=>{if(e.target===panel){
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
 }})
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e})
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
+if(!document.body.hasAttribute('data-partner') && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 if(game){
+ if(document.body.hasAttribute('data-partner'))l=0
  updateAddress();landing()
  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#vs=')){updateAddress();landing();scrollTo(0,0)}})
  window.addEventListener('pagehide',()=>{if(g)persist()})

@@ -1,0 +1,22 @@
+#partner-info{display:flex;align-items:center;position:sticky;top:0;z-index:40;width:100%;height:44px;background:#96203e;color:#fff;font:700 14px/1.2 system-ui;isolation:isolate}
+#partner-info>div{overflow:hidden;flex:1;min-width:0}
+#partner-info .partner-belt,#partner-info .partner-belt>div{display:flex;width:max-content;align-items:center;white-space:nowrap;flex:none}
+#partner-info .partner-belt{animation:partner-news 100s linear infinite!important}
+#partner-info .partner-belt:focus-within,#partner-info.stopped .partner-belt{animation-play-state:paused!important}
+#partner-info a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;padding:0 34px 0 12px}
+#partner-info a:before{content:'✦';color:#ffe680;margin-right:9px}
+#partner-info a:focus-visible,#partner-info button:focus-visible{outline:3px solid #ffe780;outline-offset:-3px}
+#partner-info button{flex:none;width:44px;height:44px;border:0;border-radius:0;color:white;background:#641631;font:800 17px system-ui;cursor:pointer}
+@keyframes partner-news{0%,4%{transform:translateX(0)}to{transform:translateX(-50%)}}
+#partner-info{box-sizing:border-box;border:0;padding:0;margin:0;border-radius:0;box-shadow:none;display:flex;max-width:none}
+#partner-info .partner-belt>div{min-width:100vw;justify-content:space-around}
+#partner-info button{box-sizing:border-box;padding:0;min-width:44px}
+body[data-partner] header{height:46px;position:relative;top:auto;justify-content:center;padding:0 4px}
+body[data-partner] .back,body[data-partner] header [data-a=install]{display:none}
+body[data-partner] #game{padding:12px;min-height:calc(100dvh - 90px);scroll-margin-top:44px}
+body[data-partner] .start{align-self:center}
+body[data-partner] .start h1{width:min(64vw,350px,54vh)}
+body[data-partner] .subline{margin:4px 0 10px}
+body[data-partner] .card{min-height:0}
+body[data-partner] .choice{min-height:76px}
+@media(max-height:520px){body[data-partner] .start h1,body[data-partner] .subline,body[data-partner] .route,body[data-partner] .round aside{display:none}body[data-partner] #game{padding:6px 12px}body[data-partner] .round{grid-template-columns:minmax(0,590px)}}
