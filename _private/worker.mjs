@@ -1,6 +1,6 @@
 export function valid(x){
  return x&&x.version==='A2'&&[0,1].includes(x.m)&&[0,1,2].includes(x.l)&&
- Number.isInteger(x.d)&&x.d>=0&&Array.isArray(x.ids)&&[1,2,3,7].includes(x.ids.length)&&new Set(x.ids).size===x.ids.length&&x.ids.every(n=>Number.isInteger(n)&&n>=0&&n<1123)&&
+ Number.isInteger(x.d)&&x.d>=0&&Array.isArray(x.ids)&&[1,2,3,7].includes(x.ids.length)&&new Set(x.ids).size===x.ids.length&&x.ids.every(n=>Number.isInteger(n)&&n>=0&&n<1126)&&
  (x.id==='set'||x.ids.includes(x.id))&&['answer','tier','text','other'].includes(x.topic)&&typeof x.note==='string'&&x.note.trim().length>0&&x.note.length<=600
 }
 const reply=(x,status=200)=>Response.json(x,{status,headers:{'Cache-Control':'no-store'}})
