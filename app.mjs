@@ -472,3 +472,20 @@ if($('#lookup'))$('#lookup').onsubmit=async e=>{
  try{const r=await fetch('/api/feedback/'+encodeURIComponent($('#lookup input').value.trim()))
  out.textContent=r.ok?'Received on '+(await r.json()).received:r.status===404?'Receipt not found.':'Lookup unavailable.'}catch{out.textContent='Please try again when online.'}
 }
+
+const gamesMenu=document.querySelector('.music-more')
+if(gamesMenu){
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&gamesMenu.open){gamesMenu.open=false;gamesMenu.querySelector('summary').focus()}})
+ document.addEventListener('click',ev=>{if(!gamesMenu.contains(ev.target))gamesMenu.open=false})
+}
+const bulletin=document.querySelector('.music-news')
+if(bulletin){
+ const toggle=bulletin.querySelector('button')
+ toggle.onclick=()=>{
+  const paused=bulletin.classList.toggle('paused')
+  toggle.setAttribute('aria-pressed',String(paused))
+  toggle.setAttribute('aria-label',paused?'Resume updates':'Pause updates')
+  toggle.textContent=paused?'▶':'Ⅱ'
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)toggle.click()
+}

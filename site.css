@@ -87,3 +87,30 @@ header{height:48px}.brand img{width:33px}
 .guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
 .guide-actions button{background:#122648;border-color:#516791;color:#dff9ff}
 @media(max-width:520px){.guide-actions button{width:100%}}
+
+.music-more{position:relative;z-index:5;width:max-content;margin-left:auto}
+.music-more summary,.music-more a{min-height:44px;padding:10px 15px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.music-more summary{gap:10px;list-style:none;color:var(--aqua)}
+.music-more summary::after{content:"";border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:7px;height:7px}
+.music-more[open] summary::after{transform:rotate(225deg)}
+.music-more div{position:absolute;right:0;top:100%;width:205px;padding:6px;background:#102648;border:1px solid #456093;border-radius:12px;box-shadow:0 15px 35px #0006;overflow:auto;max-height:60svh}
+.music-more a{text-decoration:none;border-radius:8px}.music-more a:hover{background:#21426c}
+.music-bar{display:flex;align-items:center;padding:0 clamp(8px,4vw,84px);background:#101d36;border-bottom:1px solid var(--line)}
+.music-news{display:flex;min-width:0;flex:1;align-items:center;gap:10px}.music-news b{color:var(--gold);font-size:12px;letter-spacing:1px}
+.music-window{flex:1;min-width:0;overflow:hidden}.music-track,.music-track>div{display:flex;width:max-content;flex:none}
+.music-track a{padding-right:40px;font-size:14px;color:white;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.music-track{animation:music-cycle 100s linear infinite}
+@keyframes music-cycle{0%,4%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.music-news.paused .music-track,.music-track:focus-within{animation-play-state:paused}
+.music-news button{min-width:44px;padding:5px;border:0;background:none;color:var(--aqua)}
+.music-card{display:flex;text-decoration:none;gap:20px;align-items:center;margin:24px auto 52px;width:min(92%,780px);padding:15px;border:1px solid #456093;background:linear-gradient(120deg,#17355e,#111b34);color:#ecf6ff;border-radius:14px;line-height:1.5}
+.music-card img{width:30%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.music-card strong,.music-card small{display:block}.music-card small{font-weight:800;letter-spacing:.1em;color:var(--gold)}.music-card strong{font-size:22px;color:var(--aqua)}.music-card svg{margin-left:auto;flex:none}
+.winter[data-quiz]{--tone:#63e5ef;--panel:#142848;--ink:#f7faff}
+.winter[data-quiz] article{margin:0 auto;padding:0;width:100%;line-height:1.65}.winter[data-quiz] .w-content h2{font-family:inherit}
+@media(max-width:580px){.music-card{flex-wrap:wrap;gap:12px}.music-card img{width:100%}.music-card span{max-width:82%}.music-news b{display:none}.music-more summary{padding:8px}.music-news{gap:4px}}
+.music-track>div{min-width:100vw;justify-content:space-around}
+@media(prefers-reduced-motion:reduce){
+ .music-news .music-track{animation:music-cycle 100s linear infinite paused!important}
+ .music-news:not(.paused) .music-track:not(:focus-within){animation-play-state:running!important}
+}
